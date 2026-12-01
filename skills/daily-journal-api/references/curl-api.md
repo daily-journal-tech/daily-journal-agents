@@ -17,6 +17,7 @@ curl -s 'https://dailyjournal.news/api/public/news?limit=10' | jq '.'
 | Param       | Type       | Notes                                                                                                    |
 | ----------- | ---------- | -------------------------------------------------------------------------------------------------------- |
 | `category`  | enum       | `world`, `politics`, `economy`, `finance`, `business`, `agribusiness`, `technology`, `science`, `sports`, `entertainment`, `brazil` |
+| `country`   | code/slug  | ISO 3166-1 alpha-3 (`CHL`), alpha-2 (`CL`) or the Portuguese slug (`chile`), any case. An unknown country returns 400 `invalid_query`. |
 | `topic`     | slug       | e.g. `emmanuel-macron`, `relacoes-eua-canada`, `stf`. Find slugs with `/topics?search=`. A wrong slug returns 404 with `suggestions`. |
 | `date_from` | YYYY-MM-DD | Inclusive                                                                                                |
 | `date_to`   | YYYY-MM-DD | Inclusive (covers full day in UTC)                                                                       |
@@ -32,6 +33,9 @@ curl -s 'https://dailyjournal.news/api/public/news?category=world&limit=5' | jq 
 
 # Everything on a topic this week
 curl -s 'https://dailyjournal.news/api/public/news?topic=emmanuel-macron&date_from=2026-04-20&limit=20' | jq '.items[] | {title, published_at, url}'
+
+# News about one country (combine with any filter)
+curl -s 'https://dailyjournal.news/api/public/news?country=chile&limit=10' | jq '.items[] | {title, countries, url}'
 
 # Full-text search (combine with any filter)
 curl -s 'https://dailyjournal.news/api/public/news?search=trump%20tariffs&limit=10' | jq '.items[] | {title, url}'
@@ -55,6 +59,7 @@ curl -s 'https://dailyjournal.news/api/public/news?limit=20&cursor=<next_cursor-
       "published_at": "2026-04-17T23:02:15Z",
       "updated_at": null,
       "categories": ["politics"],
+      "countries": ["BRA"],
       "topics": [{ "slug": "stf", "title": "Supremo Tribunal Federal" }],
       "source_count": 3,
       "outlet_count": 2,
@@ -73,7 +78,7 @@ curl -s 'https://dailyjournal.news/api/public/news?limit=20&cursor=<next_cursor-
 }
 ```
 
-`source_count` = number of articles aggregated. `outlet_count` = distinct parent brands. `outlets[]` lists every one, the outlet with the most articles first. `image` = the photo the site's card shows, or `null`: `url` is the original file (any size), `thumbnail_url` a 240 px WebP copy that exists only while the story is on the homepage (and two days after), otherwise `null`; `credit` names the outlet or photographer.
+`countries` = the countries the story is about, ISO 3166-1 alpha-3; `[]` when it has none or was not tagged (stories from before 2026-12-01 are not tagged, so `country` finds nothing older). `source_count` = number of articles aggregated. `outlet_count` = distinct parent brands. `outlets[]` lists every one, the outlet with the most articles first. `image` = the photo the site's card shows, or `null`: `url` is the original file (any size), `thumbnail_url` a 240 px WebP copy that exists only while the story is on the homepage (and two days after), otherwise `null`; `credit` names the outlet or photographer.
 
 ## Get news detail
 

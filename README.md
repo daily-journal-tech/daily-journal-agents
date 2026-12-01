@@ -96,6 +96,9 @@ curl -s 'https://dailyjournal.news/api/public/news?category=world&limit=5' | jq 
 # Por tópico (slug achado em /topics?search=; slug errado responde 404 com sugestões)
 curl -s 'https://dailyjournal.news/api/public/news?topic=emmanuel-macron&limit=10' | jq '.'
 
+# Por país (código ISO alfa-3 ou alfa-2, ou o slug: CHL, CL, chile)
+curl -s 'https://dailyjournal.news/api/public/news?country=chile&limit=10' | jq '.'
+
 # Busca full-text (combina com qualquer filtro)
 curl -s 'https://dailyjournal.news/api/public/news?search=trump%20tariffs&limit=10' | jq '.'
 

@@ -17,7 +17,7 @@ This plugin connects the Daily Journal MCP server. Six read-only tools:
 
 | Tool | Use it for |
 | --- | --- |
-| `search_news` | Finding stories. No arguments = the latest news. Filters: `category`, `topic` (slug), `date_from` / `date_to` (YYYY-MM-DD), `search` (full-text, Portuguese works best), `limit`, `cursor`. |
+| `search_news` | Finding stories. No arguments = the latest news. Filters: `category`, `country`, `topic` (slug), `date_from` / `date_to` (YYYY-MM-DD), `search` (full-text, Portuguese works best), `limit`, `cursor`. |
 | `get_news` | One story in full, by `slug` (not `id`): body, bullets and every source article with its URL and outlet. |
 | `list_topics` | Finding a topic page: `search` takes a name in any word order, tolerates accents and typos, and ranks by relevance. Without it, browse by `category`; `hot: true` returns the stories Daily Journal is following most closely right now. `search` and `hot` don't combine. |
 | `get_topic` | Background on one topic: summary, sections, FAQ, recent news. |
@@ -60,6 +60,11 @@ rather than paging through everything.
 
 `category` takes English keys: `world`, `politics`, `economy`, `finance`,
 `business`, `agribusiness`, `technology`, `science`, `sports`, `entertainment`, `brazil`.
+
+`country` keeps the stories about one country: an ISO 3166-1 alpha-3 or alpha-2 code
+or the Portuguese slug (`CHL`, `CL`, `chile`). Every story lists its `countries` as
+alpha-3 codes; Brazil (`BRA`) is on every national story, so a story without `BRA`
+is international news. Stories from before 2026-12-01 carry no country.
 
 ## Coverage limits
 
