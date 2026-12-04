@@ -3,7 +3,14 @@
   "mcpServers": {
     "daily-journal": {
       "type": "streamable-http",
-      "url": "https://dailyjournal.news/mcp"
+      "url": "https://dailyjournal.news/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }
