@@ -91,6 +91,7 @@ Adds to the list shape:
 - `body` — full article in Portuguese (markdown)
 - `bullets` — 3–5 key points in Portuguese
 - `article_thumbnails` — hero images (optional)
+- `primary_sources[]` — the documents behind the story (decree, ruling, filing, release, official data), each with `title`, `publisher`, `url` and `type` (`press_release`, `social_post`, `filing`, `court`, `gazette`, `legislative`, `data_release`, `video`, `interview`, `press_report`, `paper`, `other`; `null` on entries stored before 2026-09-10); `[]` when none was found
 - `sources[]` — every cited article with `title`, `url` (external, to original outlet), `published_at`, `outlet` (object `{slug, name, logo_url}` or `null` when the source has no outlet mapping)
 
 Use detail when the user wants depth, quotes, or a full list of citations. List is enough for "what's happening" scans.
@@ -238,6 +239,7 @@ dataset has it) for a client that can take the whole payload.
 What each field identifies, for building citations:
 
 - `items[].url` — canonical Daily Journal page for the item. This is the URL that corresponds to DJ's own editorial synthesis.
+- `primary_sources[].url` — the original document behind the story, at its publisher (`primary_sources[].publisher`).
 - `sources[].url` — external URL of the original outlet's article, on the outlet's own domain.
 - `outlets[].name` — the outlet's display brand, e.g. `Folha de S.Paulo`, `BBC`.
 - Headlines, summaries and body text are Portuguese (pt-BR).

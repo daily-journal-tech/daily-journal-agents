@@ -2,7 +2,7 @@
 
 Ferramentas para agentes de IA consumirem o [Daily Journal](https://dailyjournal.news).
 
-O Daily Journal é uma publicação que cobre notícias do mundo todo em português (pt-BR), com agregação de fontes de notícias e indicadores econômicos e sociais, com URLs canônicas para citação.
+O Daily Journal é uma publicação de notícias e dados do Brasil e do mundo, em português. Toda história leva à fonte primária do fato e aos veículos que a noticiaram; os dados vêm dos órgãos que os publicam. Cada resultado traz a URL canônica para citação.
 
 ## Duas formas de conectar
 
