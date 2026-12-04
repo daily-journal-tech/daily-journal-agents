@@ -78,7 +78,7 @@ curl -s 'https://dailyjournal.news/api/public/news?limit=20&cursor=<next_cursor-
 }
 ```
 
-`countries` = the countries the story is about, ISO 3166-1 alpha-3; `[]` when it has none or was not tagged (stories from before 2026-12-01 are not tagged, so `country` finds nothing older). `source_count` = number of articles aggregated. `outlet_count` = distinct parent brands. `outlets[]` lists every one, the outlet with the most articles first. `image` = the photo the site's card shows, or `null`: `url` is the original file (any size), `thumbnail_url` a 240 px WebP copy that exists only while the story is on the homepage (and two days after), otherwise `null`; `credit` names the outlet or photographer.
+`primary_sources` = the documents behind the story (decree, ruling, filing, release, official data), each with `title`, `publisher`, `url` and `type` (`press_release`, `social_post`, `filing`, `court`, `gazette`, `legislative`, `data_release`, `video`, `interview`, `press_report`, `paper`, `other`; `null` on entries stored before 2026-09-10); `[]` when none was found. `countries` = the countries the story is about, ISO 3166-1 alpha-3; `[]` when it has none or was not tagged (stories from before 2026-12-01 are not tagged, so `country` finds nothing older). `source_count` = number of articles aggregated. `outlet_count` = distinct parent brands. `outlets[]` lists every one, the outlet with the most articles first. `image` = the photo the site's card shows, or `null`: `url` is the original file (any size), `thumbnail_url` a 240 px WebP copy that exists only while the story is on the homepage (and two days after), otherwise `null`; `credit` names the outlet or photographer.
 
 ## Get news detail
 
@@ -91,7 +91,6 @@ Adds to the list shape:
 - `body` — full article in Portuguese (markdown)
 - `bullets` — 3–5 key points in Portuguese
 - `article_thumbnails` — hero images (optional)
-- `primary_sources[]` — the documents behind the story (decree, ruling, filing, release, official data), each with `title`, `publisher`, `url` and `type` (`press_release`, `social_post`, `filing`, `court`, `gazette`, `legislative`, `data_release`, `video`, `interview`, `press_report`, `paper`, `other`; `null` on entries stored before 2026-09-10); `[]` when none was found
 - `sources[]` — every cited article with `title`, `url` (external, to original outlet), `published_at`, `outlet` (object `{slug, name, logo_url}` or `null` when the source has no outlet mapping)
 
 Use detail when the user wants depth, quotes, or a full list of citations. List is enough for "what's happening" scans.
