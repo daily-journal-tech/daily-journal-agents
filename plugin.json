@@ -1,7 +1,7 @@
 {
   "name": "daily-journal",
-  "version": "1.14.1",
-  "description": "Brazilian and world news in Portuguese, every story linked to its primary source (the decree, the court ruling, the filing, the official statistic) and to the outlets that reported it (Folha, G1, BBC, FT, NYT, Bloomberg and more). Search the news, also by country, open a story with all its sources, get the full background on an ongoing story, or read official figures: the 2026 election results, who sits in Congress, Brazil's public debt, state finances, state-owned companies, electricity prices, installed power capacity by country and source, its major physical assets, the cyberattacks of 2026 worldwide, open federal procurement notices, live Receita Federal auctions, economic and social indicators for Brazil and 156 other countries, wholesale food prices at Brazil's CEASAs, and the slave-labour 'dirty list' of employers, searchable by CNPJ. Includes a daily briefing and a topic explainer.",
+  "version": "1.15.0",
+  "description": "Daily Journal is a Brazilian news publication, published by Daily Journal Agências de Notícias Ltda. Daily Journal writes every story and topic page, in Portuguese, and links each story to its primary source: the decree, the court ruling, the company filing, the official statistic. Reporting by other outlets appears only as cited links. Search the news, also by country, read a story in full with its primary sources, get the background on an ongoing story, or read official figures from the datasets Daily Journal compiles from public sources: the 2026 election results, who sits in Congress, Brazil's public debt, state finances, state-owned companies, electricity prices, installed power capacity by country and source, Brazil's major physical assets, the cyberattacks of 2026 worldwide, open federal procurement notices, live Receita Federal auctions, economic and social indicators for Brazil and 156 other countries, wholesale food prices at Brazil's CEASAs, and the slave-labour 'dirty list' of employers, searchable by CNPJ. Includes a daily briefing and a topic explainer.",
   "author": {
     "name": "Daily Journal",
     "url": "https://dailyjournal.news"
@@ -18,28 +18,29 @@
     "politics",
     "economy",
     "elections",
-    "citations",
-    "media"
+    "media",
+    "primary-sources",
+    "public-data"
   ],
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Daily Journal",
-        "shortDescription": "Brazilian news, with sources",
-        "longDescription": "Brazilian and world news in Portuguese, every story linked to its primary source (the decree, the court ruling, the filing, the official statistic) and to the outlets that reported it (Folha, G1, BBC, FT, NYT, Bloomberg and more). Search the news, also by country, open a story with all its sources, get the full background on an ongoing story, or read official figures: the 2026 election results, who sits in Congress, Brazil's public debt, state finances, state-owned companies, electricity prices, installed power capacity by country and source, its major physical assets, the cyberattacks of 2026 worldwide, open federal procurement notices, live Receita Federal auctions, economic and social indicators for Brazil and 156 other countries, wholesale food prices at Brazil's CEASAs, and the slave-labour 'dirty list' of employers, searchable by CNPJ. Includes a daily briefing and a topic explainer. Content is primarily in Portuguese; answers can be provided in the user’s language. Coverage may be incomplete or out of date. Tools access public editorial content only and cannot publish or edit stories.",
+        "shortDescription": "Brazilian news and public data",
+        "longDescription": "Daily Journal is a Brazilian news publication, published by Daily Journal Agências de Notícias Ltda. Daily Journal writes every story and topic page, in Portuguese, and links each story to its primary source: the decree, the court ruling, the company filing, the official statistic. Reporting by other outlets appears only as cited links. Search the news, also by country, read a story in full with its primary sources, get the background on an ongoing story, or read official figures from the datasets Daily Journal compiles from public sources: the 2026 election results, who sits in Congress, Brazil's public debt, state finances, state-owned companies, electricity prices, installed power capacity by country and source, Brazil's major physical assets, the cyberattacks of 2026 worldwide, open federal procurement notices, live Receita Federal auctions, economic and social indicators for Brazil and 156 other countries, wholesale food prices at Brazil's CEASAs, and the slave-labour 'dirty list' of employers, searchable by CNPJ. Includes a daily briefing and a topic explainer. Content is primarily in Portuguese; answers can be provided in the user’s language. Coverage may be incomplete or out of date. Tools access public editorial content only and cannot publish or edit stories.",
         "developerName": "Daily Journal",
         "category": "Education & Research",
         "capabilities": [
           "Search news",
-          "Read source citations",
-          "Explore news topics"
+          "Read primary sources",
+          "Explore topics and data"
         ],
         "websiteURL": "https://dailyjournal.news",
         "supportURL": "https://dailyjournal.news/contact",
         "privacyPolicyURL": "https://dailyjournal.news/privacy",
         "defaultPrompt": [
-          "Resuma as últimas notícias do Brasil com fontes.",
+          "Resuma as últimas notícias do Brasil com as fontes primárias.",
           "O que aconteceu no STF esta semana?",
           "Explique um assunto em destaque com contexto e links."
         ],
@@ -63,16 +64,16 @@
               "expected_behavior": "Search in Portuguese and return matching coverage with dates and canonical links; state clearly if no coverage is found."
             },
             {
-              "description": "Inspect original sources",
-              "prompt": "Abra uma das notícias recentes do Daily Journal e mostre todas as fontes citadas.",
+              "description": "Read a story's primary source",
+              "prompt": "Abra uma notícia recente do Daily Journal e mostre a fonte primária e as reportagens que ela cita.",
               "tools_triggered": "search_news, get_news",
-              "expected_behavior": "Discover a real news slug, retrieve the full item, and cite source article URLs with outlet attribution."
+              "expected_behavior": "Retrieve a real news item, cite its primary source (primary_sources url and publisher) when it has one, and list the outlet articles it links; say so when the story has no primary source."
             },
             {
-              "description": "Discover featured topics",
-              "prompt": "Quais assuntos o Daily Journal está acompanhando em destaque?",
-              "tools_triggered": "list_topics",
-              "expected_behavior": "List available hot topics with canonical URLs, or honestly report an empty result."
+              "description": "Official figure from a dataset",
+              "prompt": "Qual é a dívida bruta do governo geral do Brasil, segundo o Daily Journal?",
+              "tools_triggered": "list_datasets, get_dataset",
+              "expected_behavior": "Read the divida-publica dataset and give the figure with its unit, reference month, original publisher and the Daily Journal page link."
             },
             {
               "description": "Explain a topic",
@@ -99,7 +100,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Version 1.14.1: search_news items carry primary_sources too. Version 1.14.0: get_news returns each story's primary sources (primary_sources). Version 1.13.0 adds the installed electricity capacity dataset (electricity-capacity): GW by country and source, yearly since 2000. Version 1.12.0 filters news by country: search_news takes country, and every story lists its countries. Version 1.11.0 adds the slave-labour dirty list dataset (trabalho-escravo), keyed by CNPJ. Version 1.10.0 adds the wholesale food prices dataset (precos-alimentos). Version 1.9.0 adds the open federal procurement notices, Receita Federal auctions and indicators datasets. Version 1.8.0 adds the 2026 cyberattacks dataset. Version 1.7.0 finds topics by name: list_topics takes search, and a wrong topic slug returns suggestions. Version 1.6.0 adds the state-owned companies dataset. Version 1.5.0 adds the 2026 election and Congress composition datasets. Version 1.4.0 added the list_datasets and get_dataset tools for official figures (public debt, state finances, electricity prices, physical assets). Version 1.3.0 added the OpenAI package, daily briefing and topic explainer skills, review cases, and public integration terms. Uses the existing read-only Daily Journal MCP endpoint."
+        "release_notes": "Version 1.15.0: stories no longer carry the outlets' photos (image, article_thumbnails), and the listing describes what Daily Journal writes and compiles. Version 1.14.1: search_news items carry primary_sources too. Version 1.14.0: get_news returns each story's primary sources (primary_sources). Version 1.13.0 adds the installed electricity capacity dataset (electricity-capacity): GW by country and source, yearly since 2000. Version 1.12.0 filters news by country: search_news takes country, and every story lists its countries. Version 1.11.0 adds the slave-labour dirty list dataset (trabalho-escravo), keyed by CNPJ. Version 1.10.0 adds the wholesale food prices dataset (precos-alimentos). Version 1.9.0 adds the open federal procurement notices, Receita Federal auctions and indicators datasets. Version 1.8.0 adds the 2026 cyberattacks dataset. Version 1.7.0 finds topics by name: list_topics takes search, and a wrong topic slug returns suggestions. Version 1.6.0 adds the state-owned companies dataset. Version 1.5.0 adds the 2026 election and Congress composition datasets. Version 1.4.0 added the list_datasets and get_dataset tools for official figures (public debt, state finances, electricity prices, physical assets). Version 1.3.0 added the OpenAI package, daily briefing and topic explainer skills, review cases, and public integration terms. Uses the existing read-only Daily Journal MCP endpoint."
       }
     }
   }
