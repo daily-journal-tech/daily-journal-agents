@@ -1,6 +1,6 @@
 ---
 name: daily-journal-api
-description: Brazilian and world news in Portuguese written by Daily Journal, every story linked to its primary source (the decree, the court ruling, the filing, the official statistic) and to the reporting it cites. Use when the user asks about Brazilian current events (politics, Congresso, STF, Lula, eleições, economia, Petrobras, the Real, BC/Selic), wants news in Portuguese, wants the document behind a story, or wants background on an ongoing story (a war, an election, a scandal, a public figure). Also for official figures Daily Journal keeps as datasets: the 2026 Brazilian election (every candidate, who was elected, gender, party, votes), who sits in the Câmara and the Senado today, Brazil's public debt, the payroll, revenue and spending of Brazilian states and capitals, Brazil's federal and state-owned companies (control, revenue, profit, dividends, boards, shareholders), retail electricity prices by country, Brazilian state and distributor, installed electricity generation capacity by country and source (hydro, solar, wind, nuclear, gas, coal) for every year since 2000, Brazil's major physical assets (mines, oil fields, power plants, ports) with owners and output, cyberattacks on companies and governments worldwide since January 2026 (victim, country, attack type, damage, amount), federal procurement notices open on the PNCP (buyer, object, estimated value, deadline), lots in live Receita Federal auctions (type, minimum bid, appraisal, discount, city), economic, fiscal and social indicator series for Brazil and 156 other countries (GDP, IPCA and inflation, unemployment, debt, crime, health), each with its source, and wholesale food prices at Brazil's CEASAs from Conab (price per kg of tomato, potato, onion, fruit, fish and 450 other products, with the monthly and 12-month change, by region and per CEASA, since 2021); and the Ministério do Trabalho's slave-labour 'dirty list' (employers caught with workers in conditions analogous to slavery, with CNPJ, municipality, sector and workers, entries and exits per update, searchable by CNPJ or CNPJ root); and the Brazilian federal budget (Orçamento da União) of each year in Congress: the PLOA and LDO stages and dates at the CMO, rapporteurs, values per government body in each version (government proposal, sectoral reports, general report, law) and parliamentary amendments (emendas) by author, requested and approved; and the organ transplant waiting list of the Sistema Nacional de Transplantes (fila de transplantes: patients by organ, state of registration, sex and age band, read daily, with transplants per year), searchable by organ. Also when they mention Daily Journal.
+description: Brazilian and world news in Portuguese from Daily Journal, each story linked to its primary source (decree, court ruling, filing, official statistic) and to the reporting it cites. Use for Brazilian current events (Congresso, STF, Lula, economia, Selic), news in Portuguese, the document behind a story, or background on an ongoing story, person or scandal. Also for official figures from its datasets: 2026 election results, who sits in the Câmara and Senado, bills awaiting sanction and vetoes, Senado e-Cidadania votes, the federal budget and emendas, public debt, state and capital finances, state-owned companies, indicators for Brazil and 156 countries, electricity prices and generation capacity, mines, oil fields and power plants, CEASA food prices, open PNCP tenders, Receita Federal auctions, the slave-labour dirty list by CNPJ, the transplant waiting list, and 2026 cyberattacks and outages. Also when they mention Daily Journal.
 ---
 
 # Daily Journal
@@ -58,6 +58,28 @@ at a time with `next_offset`; anything larger arrives as an `outline` of its fie
 and sizes. Read `notice`: it names the next call (`path="pins"`, a `where` value
 the field actually takes). Ask for the rows you need with `where` and `fields`
 rather than paging through everything.
+
+| Dataset | Holds | `key` (params) |
+| --- | --- | --- |
+| `eleicoes-2026` | 2026 election (TSE): candidates, who was elected, gender, party, votes | office: `senador`… (`uf`, `outcome`, `turno`) |
+| `congresso` | Câmara and Senado members today; bills awaiting sanction, recent sanctions and vetoes, vetoes not yet voted | `camara`, `senado` |
+| `consulta-publica` | Senado e-Cidadania YES/NO votes per proposition, daily series | e-Cidadania id |
+| `orcamento` | Federal budget bills in Congress: CMO calendar, values per órgão, emendas by author | year (`autor`) |
+| `divida-publica` | Public debt (Tesouro, BC): DPF, DBGG, net debt, % of GDP, Focus | series group: `headline`… |
+| `contas-estaduais` | States and capitals (Siconfi): payroll against the LRF limit, revenue, spending | UF |
+| `estatais` | 398 federal and state-owned companies: control, finances, dividends, boards, shareholders | slug: `petrobras`… |
+| `indicadores` | Indicator series for Brazil and 156 countries (IBGE, BC, IMF, WHO…) | `brasil/pib-variacao-anual`… (`country`) |
+| `electricity-prices` | Retail electricity price by country, Brazilian state and distributor | `BRA`, `BRA-SP`… (`segment`) |
+| `electricity-capacity` | Installed generation capacity by country and source since 2000 (Ember) | ISO3 or `WLD` (`year`) |
+| `mapa` | Brazil's major assets (fields, mines, plants, ports): owner, output, location | pin id |
+| `precos-alimentos` | CEASA wholesale food prices per kg (Conab) since 2021, monthly and 12-month change | product: `tomate`… (`regiao`, `categoria`) |
+| `licitacoes` | Federal tenders open on the PNCP | PNCP control number (`uf`, `q`, `ordem`) |
+| `leiloes` | Lots in live Receita Federal auctions | lot id (`tipo`, `uf`, `q`, `ordem`) |
+| `trabalho-escravo` | MTE slave-labour dirty list, with entries and exits | CNPJ or its 8-digit root |
+| `transplantes` | SNT transplant waiting list by organ, state, sex and age, daily | organ: `rim`, `figado`… |
+| `ataques-hackers` | 2026 cyberattacks and outages worldwide: victim, kind, damage, amount | case id |
+
+`list_datasets` gives each key's full format and every parameter's values.
 
 `category` takes English keys: `world`, `politics`, `economy`, `finance`,
 `business`, `agribusiness`, `technology`, `science`, `sports`, `entertainment`, `brazil`.
