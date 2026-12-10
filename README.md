@@ -31,9 +31,9 @@ estados e capitais, estatais federais e estaduais, preço da eletricidade, capac
 instalada de geração elétrica por país e fonte, mapa dos ativos do Brasil, ataques
 hackers de 2026, licitações federais abertas, leilões da
 Receita Federal, indicadores econômicos e sociais de 157 países, preços dos
-alimentos no atacado das CEASAs, a lista suja do trabalho escravo, por CNPJ, e o
-Orçamento da União de cada ano no Congresso, com os valores por órgão e as emendas por autor, e a fila de
-transplantes do SNT, por órgão, estado, sexo e idade). As bases voltam cortadas no mesmo orçamento, por `path`,
+alimentos no atacado das CEASAs, a lista suja do trabalho escravo, por CNPJ, o
+Orçamento da União de cada ano no Congresso, com os valores por órgão e as emendas por autor, os votos SIM e NÃO da consulta pública
+do e-Cidadania do Senado, e a fila de transplantes do SNT, por órgão, estado, sexo e idade). As bases voltam cortadas no mesmo orçamento, por `path`,
 `where`, `fields` e páginas de linhas. As
 páginas de tópico grandes voltam cortadas num orçamento de 25 mil caracteres,
 porque `guerra-do-ira` sozinha tem ~170 mil. O índice completo das seções vem
