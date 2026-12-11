@@ -4,7 +4,8 @@ The fallback route, for when the Daily Journal MCP tools are not connected and t
 environment has a shell with network access. Same data as the MCP tools.
 
 Base URL: `https://dailyjournal.news/api/public`. Free, no auth, no key. A `GET` on it
-lists every endpoint, its parameters and the category values.
+lists every endpoint, its parameters and the category values. `GET /api/public/openapi.json` is the
+same API as an OpenAPI 3.1 document, with the schema of every response.
 
 ## List news
 
@@ -276,6 +277,7 @@ A `200` with no items means the topic exists and nothing matched the filters.
 ## Discovery
 
 - `https://dailyjournal.news/api/public` — every endpoint and its parameters, as JSON
+- `https://dailyjournal.news/api/public/openapi.json` — the same, as an OpenAPI 3.1 document with every response schema
 - `https://dailyjournal.news/llms.txt` — human-readable API summary
 - `https://dailyjournal.news/sitemap.xml` — full URL index
 - No auth, no keys, no rate limit currently. Be polite — cache and batch when sensible.

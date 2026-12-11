@@ -118,7 +118,7 @@ curl -s 'https://dailyjournal.news/api/public/topics?limit=10' | jq '.'
 curl -s 'https://dailyjournal.news/api/public/topics/{slug}?news_limit=10' | jq '.'
 ```
 
-Documentação completa em [`references/curl-api.md`](skills/daily-journal-api/references/curl-api.md) ou em [dailyjournal.news/llms.txt](https://dailyjournal.news/llms.txt).
+Documentação completa em [`references/curl-api.md`](skills/daily-journal-api/references/curl-api.md) ou em [dailyjournal.news/llms.txt](https://dailyjournal.news/llms.txt). A especificação OpenAPI 3.1, com o schema de cada resposta, para gerar um cliente tipado ou importar no Postman, está em [dailyjournal.news/api/public/openapi.json](https://dailyjournal.news/api/public/openapi.json).
 
 ## Como citar
 
