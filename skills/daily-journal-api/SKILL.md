@@ -1,6 +1,6 @@
 ---
 name: daily-journal-api
-description: Brazilian and world news in Portuguese from Daily Journal, each story linked to its primary source (decree, court ruling, filing, official statistic) and to the reporting it cites. Use for Brazilian current events (Congresso, STF, Lula, economia, Selic), news in Portuguese, the document behind a story, or background on an ongoing story, person or scandal. Also for official figures from its datasets: 2026 election results, who sits in the Câmara and Senado, bills awaiting sanction and vetoes, Senado e-Cidadania votes, the federal budget and emendas, public debt, state and capital finances, state-owned companies, indicators for Brazil and 156 countries, electricity prices and generation capacity, mines, oil fields and power plants, CEASA food prices, open PNCP tenders, Receita Federal auctions, the slave-labour dirty list by CNPJ, the transplant waiting list, and 2026 cyberattacks and outages. Also when they mention Daily Journal.
+description: Brazilian and world news in Portuguese from Daily Journal, each story linked to its primary source (decree, court ruling, filing, official statistic) and to the reporting it cites. Use for Brazilian current events (Congresso, STF, Lula, economia, Selic), news in Portuguese, the document behind a story, or background on an ongoing story, person or scandal. Also for official figures from its datasets: 2026 election results, who sits in the Câmara and Senado, bills awaiting sanction and vetoes, Senado e-Cidadania votes, the federal budget and emendas, public debt, state and capital finances, state-owned companies, indicators for Brazil and 156 countries, electricity prices and generation capacity, mines, oil fields and power plants, CEASA food prices, open PNCP tenders, Receita Federal auctions, the slave-labour dirty list by CNPJ, the transplant waiting list, Pix scams and refunds, and 2026 cyberattacks and outages. Also when they mention Daily Journal.
 ---
 
 # Daily Journal
@@ -77,6 +77,7 @@ rather than paging through everything.
 | `leiloes` | Lots in live Receita Federal auctions | lot id (`tipo`, `uf`, `q`, `ordem`) |
 | `trabalho-escravo` | MTE slave-labour dirty list, with entries and exits | CNPJ or its 8-digit root |
 | `transplantes` | SNT transplant waiting list by organ, state, sex and age, daily | organ: `rim`, `figado`… |
+| `golpes-pix` | Pix scams (BC MED), monthly since 2022: disputed, accepted, amount, refunded and why the rest was not | month: `2026-10` |
 | `ataques-hackers` | 2026 cyberattacks and outages worldwide: victim, kind, damage, amount | case id |
 
 `list_datasets` gives each key's full format and every parameter's values.
