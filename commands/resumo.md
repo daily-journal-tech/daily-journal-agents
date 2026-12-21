@@ -1,5 +1,5 @@
 ---
-description: Daily news briefing from Daily Journal — today's main stories with dates, links and the outlets behind each one
+description: Daily news briefing from Daily Journal — today's main stories with dates, links and primary sources
 argument-hint: "[category or subject, e.g. economia, politics, eleições]"
 ---
 
@@ -14,13 +14,12 @@ Scope: $ARGUMENTS
    equivalent), pass it as `category`. Anything else goes in `search`, in Portuguese.
 2. Keep what was published in the last 24 hours. If that leaves fewer than five
    stories, widen to 48 hours and say so.
-3. Group stories on the same event into one item. Rank by importance, using
-   `outlet_count` as a signal: a story many outlets covered usually matters more.
-4. For the top three, call `get_news` with each item's `slug` and use the bullets
-   for one or two sentences of substance each.
-5. Output 5–8 items, most important first. Each item: a bold one-line headline,
-   one or two sentences on what happened, then the date, the Daily Journal link and
-   the outlets ("Folha, G1, BBC"). Close with one line naming any topic page worth
-   opening for background (`topics[].slug` → dailyjournal.news/topics/<slug>).
+3. Choose distinct developments relevant to the question. Give priority to
+   recent decisions, new figures and changes that affect readers.
+4. Read `get_news` for each selected story. Use its text and check the supporting
+   primary source. Do not infer details from a headline or citation alone.
+5. Give up to five items. Include a headline, what changed, the date, the
+   Daily Journal link and the primary source link with its publisher. If few
+   stories qualify, return only those available and state the period covered.
 
-Reply in the user's language. No preamble.
+Reply in the user's language.

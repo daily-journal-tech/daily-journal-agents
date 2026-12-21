@@ -2,7 +2,7 @@
 
 Ferramentas para agentes de IA consumirem o [Daily Journal](https://dailyjournal.news).
 
-O Daily Journal é uma publicação de notícias e dados do Brasil e do mundo, em português. Toda história leva à fonte primária do fato e aos veículos que a noticiaram; os dados vêm dos órgãos que os publicam. Cada resultado traz a URL canônica para citação.
+O Daily Journal é uma publicação de notícias e dados do Brasil e do mundo, em português. O MCP oferece notícias escritas a partir de fontes primárias. A API REST dá acesso ao acervo mais amplo e os dados vêm dos órgãos que os publicam. Cada resultado traz a URL canônica para citação.
 
 ## Duas formas de conectar
 
@@ -54,36 +54,33 @@ claude --plugin-dir ./daily-journal-agents
 
 O que vem no plugin:
 
-- **Servidor MCP** `daily-journal`: as quatro ferramentas.
-- **Skill** `daily-journal-api`: quando usar cada ferramenta, como lidar com tópicos grandes e como citar. Dispara sozinho em perguntas sobre notícias do Brasil. Se as ferramentas não estiverem conectadas e houver shell, cai para `curl` na API pública ([`references/curl-api.md`](skills/daily-journal-api/references/curl-api.md)).
-- **`/daily-journal:resumo [tema]`**: resumo do dia, com data, link e veículos de cada notícia.
+- **Servidor MCP** `daily-journal`: as seis ferramentas.
+- **Skill** `daily-journal-api`: quando usar cada ferramenta, como lidar com tópicos grandes e como citar. Dispara sozinho em perguntas sobre notícias do Brasil.
+- **`/daily-journal:resumo [tema]`**: resumo do dia, com data, link e fonte primária de cada notícia.
 - **`/daily-journal:topico <tema>`**: contexto de uma pessoa, instituição ou história em andamento, a partir da página de tópico.
 
 ### Skill avulso
 
-Se preferir instalar só o skill, sem a estrutura de plugin (ele usa `curl`, então precisa de shell):
+O skill avulso usa o mesmo servidor MCP. Conecte-o antes de instalar o skill.
 
 ```bash
-D=~/.claude/skills/daily-journal-api; R=https://raw.githubusercontent.com/daily-journal-tech/daily-journal-agents/main/skills/daily-journal-api
-mkdir -p "$D/references"
-curl -fsSL "$R/SKILL.md" -o "$D/SKILL.md"
-curl -fsSL "$R/references/curl-api.md" -o "$D/references/curl-api.md"
+D=~/.claude/skills/daily-journal-api
+mkdir -p "$D"
+curl -fsSL https://raw.githubusercontent.com/daily-journal-tech/daily-journal-agents/main/skills/daily-journal-api/SKILL.md -o "$D/SKILL.md"
 ```
-
-Na próxima sessão do Claude Code, o skill `daily-journal-api` é carregado automaticamente.
 
 ## Exemplos de uso
 
 Depois de instalar, por qualquer um dos caminhos:
 
 **"O que aconteceu no STF esta semana?"**
-O agente busca por tópico (`stf`) com filtro de data, devolve as manchetes com data e link, e cita os veículos que cobriram cada uma.
+O agente busca por tópico (`stf`) com filtro de data, devolve as manchetes com data e link, e cita as fontes primárias.
 
 **"Me dá o contexto completo da guerra do Irã, com fontes."**
-O agente abre a página de tópico, que traz resumo editorial, seções ordenadas, perguntas frequentes e as notícias recentes ligadas ao tema. Cada notícia vem com a URL do veículo original.
+O agente abre a página de tópico, que traz resumo editorial, seções ordenadas, perguntas frequentes e as notícias recentes ligadas ao tema. Cada notícia recente leva à matéria do Daily Journal.
 
-**"O que a imprensa brasileira e a internacional estão dizendo sobre as tarifas do Trump?"**
-Busca full-text por `trump tarifas`, depois abre as matérias em detalhe para ler a lista completa de `sources[]` e comparar o que cada veículo publicou.
+**"Qual é a dívida bruta do governo geral em relação ao PIB?"**
+O agente consulta a base `divida-publica`, indica o mês de referência e cita o Banco Central.
 
 ## Uso direto (sem MCP e sem skill)
 
@@ -94,7 +91,7 @@ A API é pública, sem autenticação. Um `curl` resolve:
 curl -s 'https://dailyjournal.news/api/public/news?limit=10' | jq '.'
 
 # Por categoria
-curl -s 'https://dailyjournal.news/api/public/news?category=world&limit=5' | jq '.items[] | {title, url, outlets}'
+curl -s 'https://dailyjournal.news/api/public/news?category=world&limit=5' | jq '.items[] | {title, url, primary_sources}'
 
 # Por tópico (slug achado em /topics?search=; slug errado responde 404 com sugestões)
 curl -s 'https://dailyjournal.news/api/public/news?topic=emmanuel-macron&limit=10' | jq '.'
@@ -126,7 +123,7 @@ Quando seu agente usar dados do Daily Journal:
 
 - **Linkar** `items[].url` (a página do DJ) ao parafrasear a síntese editorial
 - **Linkar** `sources[].url` (URL externa do veículo original) ao citar reportagem direta
-- **Atribuir** a marca do veículo por `outlets[].name` ("segundo a Folha de S.Paulo e o G1…")
+- **Citar** o órgão e o documento em `primary_sources[].url` para os fatos que ele informa.
 
 ## Privacidade
 

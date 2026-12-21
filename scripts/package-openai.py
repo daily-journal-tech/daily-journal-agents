@@ -20,7 +20,10 @@ for field in ('logo', 'composerIcon'):
 for skill in ('daily-journal-api', 'resumo', 'topico'):
     base = root / 'skills' / skill
     assert (base / 'SKILL.md').is_file()
-    files.extend(p for p in base.rglob('*') if p.is_file() and not p.name.startswith('.'))
+    # Standalone REST references cover a broader archive than the remote tools.
+    instructions = (base / 'SKILL.md').read_text()
+    assert '/api/public/' not in instructions and 'references/curl-api.md' not in instructions, skill
+    files.append(base / 'SKILL.md')
 output = root / 'dist' / f"daily-journal-openai-{manifest['version']}.zip"
 output.parent.mkdir(exist_ok=True)
 with ZipFile(output, 'w', ZIP_DEFLATED) as archive:

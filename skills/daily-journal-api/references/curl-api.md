@@ -30,7 +30,7 @@ curl -s 'https://dailyjournal.news/api/public/news?limit=10' | jq '.'
 
 ```bash
 # Latest world news
-curl -s 'https://dailyjournal.news/api/public/news?category=world&limit=5' | jq '.items[] | {title, url, outlets}'
+curl -s 'https://dailyjournal.news/api/public/news?category=world&limit=5' | jq '.items[] | {title, url, primary_sources}'
 
 # Everything on a topic this week
 curl -s 'https://dailyjournal.news/api/public/news?topic=emmanuel-macron&date_from=2026-04-20&limit=20' | jq '.items[] | {title, published_at, url}'
@@ -62,12 +62,9 @@ curl -s 'https://dailyjournal.news/api/public/news?limit=20&cursor=<next_cursor-
       "categories": ["politics"],
       "countries": ["BRA"],
       "topics": [{ "slug": "stf", "title": "Supremo Tribunal Federal" }],
-      "source_count": 3,
-      "outlet_count": 2,
-      "outlets": [
-        { "slug": "g1", "name": "G1", "logo_url": null },
-        { "slug": "folha-de-spaulo", "name": "Folha de S.Paulo", "logo_url": null }
-      ],
+      "source_count": 0,
+      "outlet_count": 0,
+      "outlets": [],
       "primary_sources": [
         {
           "title": "Acórdão do julgamento",
@@ -82,7 +79,7 @@ curl -s 'https://dailyjournal.news/api/public/news?limit=20&cursor=<next_cursor-
 }
 ```
 
-`primary_sources` = the documents behind the story (decree, ruling, filing, release, official data), each with `title`, `publisher`, `url` and `type` (`press_release`, `social_post`, `filing`, `court`, `gazette`, `legislative`, `data_release`, `video`, `interview`, `press_report`, `paper`, `other`; `null` on entries stored before 2026-09-10); `[]` when none was found. `countries` = the countries the story is about, ISO 3166-1 alpha-3; `[]` when it has none or was not tagged (stories from before 2026-12-01 are not tagged, so `country` finds nothing older). `source_count` = number of articles aggregated. `outlet_count` = distinct parent brands. `outlets[]` lists every one, the outlet with the most articles first.
+`primary_sources` = the documents behind the story (decree, ruling, filing, release, official data), each with `title`, `publisher`, `url` and `type` (`press_release`, `social_post`, `filing`, `court`, `gazette`, `legislative`, `data_release`, `video`, `interview`, `press_report`, `paper`, `other`; `null` on entries stored before 2026-09-10); `[]` when none was found. `countries` = the countries the story is about, ISO 3166-1 alpha-3; `[]` when it has none or was not tagged (stories from before 2026-12-01 are not tagged, so `country` finds nothing older). `source_count` = number of linked articles. `outlet_count` = distinct parent brands. `outlets[]` lists every one, the outlet with the most articles first.
 
 ## Get news detail
 
@@ -243,7 +240,7 @@ What each field identifies, for building citations:
 - `items[].url` — canonical Daily Journal page for the item. This is the URL that corresponds to DJ's own editorial synthesis.
 - `primary_sources[].url` — the original document behind the story, at its publisher (`primary_sources[].publisher`).
 - `sources[].url` — external URL of the original outlet's article, on the outlet's own domain.
-- `outlets[].name` — the outlet's display brand, e.g. `Folha de S.Paulo`, `BBC`.
+- `outlets[].name` — the outlet's display brand, for attribution when using a cited article.
 - Headlines, summaries and body text are Portuguese (pt-BR).
 
 ## Errors
