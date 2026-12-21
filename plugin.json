@@ -1,7 +1,7 @@
 {
   "name": "daily-journal",
-  "version": "1.21.0",
-  "description": "Daily Journal is a Brazilian publication from Daily Journal Agências de Notícias Ltda. Explore public data on Brazil and read Daily Journal’s reporting in Portuguese.\n\nLook up figures on public debt, federal spending, elections, Congress, electricity prices, food prices, transplant waiting lists and Pix refunds. Each dataset identifies its sources. Ask for a specific period, state or indicator.\n\nSearch Daily Journal stories written using primary sources such as court decisions, government notices, company filings and statistical releases. Open a story to read the full Daily Journal text and follow the link to the evidence. Topic pages explain the background. The daily briefing draws on this selection of Daily Journal stories.\n\nCoverage is selective and may be incomplete. Answers can be given in your language. The tools are read-only.",
+  "version": "1.22.0",
+  "description": "Daily Journal is a Brazilian publication from Daily Journal Agências de Notícias Ltda. Explore public data on Brazil and read Daily Journal’s reporting in Portuguese.\n\nLook up figures on public debt, federal spending, elections, Congress, electricity prices, food prices, transplant waiting lists, pending INSS benefit claims, Sisu admission scores and Pix refunds. Each dataset identifies its sources. Ask for a specific period, state or indicator.\n\nSearch Daily Journal stories written using primary sources such as court decisions, government notices, company filings and statistical releases. Open a story to read the full Daily Journal text and follow the link to the evidence. Topic pages explain the background. The daily briefing draws on this selection of Daily Journal stories.\n\nCoverage is selective and may be incomplete. Answers can be given in your language. The tools are read-only.",
   "author": {
     "name": "Daily Journal",
     "url": "https://dailyjournal.news"
@@ -28,7 +28,7 @@
       "interface": {
         "displayName": "Daily Journal",
         "shortDescription": "Brazilian data and reporting",
-        "longDescription": "Daily Journal is a Brazilian publication from Daily Journal Agências de Notícias Ltda. Explore public data on Brazil and read Daily Journal’s reporting in Portuguese.\n\nLook up figures on public debt, federal spending, elections, Congress, electricity prices, food prices, transplant waiting lists and Pix refunds. Each dataset identifies its sources. Ask for a specific period, state or indicator.\n\nSearch Daily Journal stories written using primary sources such as court decisions, government notices, company filings and statistical releases. Open a story to read the full Daily Journal text and follow the link to the evidence. Topic pages explain the background. The daily briefing draws on this selection of Daily Journal stories.\n\nCoverage is selective and may be incomplete. Answers can be given in your language. The tools are read-only.",
+        "longDescription": "Daily Journal is a Brazilian publication from Daily Journal Agências de Notícias Ltda. Explore public data on Brazil and read Daily Journal’s reporting in Portuguese.\n\nLook up figures on public debt, federal spending, elections, Congress, electricity prices, food prices, transplant waiting lists, pending INSS benefit claims, Sisu admission scores and Pix refunds. Each dataset identifies its sources. Ask for a specific period, state or indicator.\n\nSearch Daily Journal stories written using primary sources such as court decisions, government notices, company filings and statistical releases. Open a story to read the full Daily Journal text and follow the link to the evidence. Topic pages explain the background. The daily briefing draws on this selection of Daily Journal stories.\n\nCoverage is selective and may be incomplete. Answers can be given in your language. The tools are read-only.",
         "developerName": "Daily Journal",
         "category": "Education & Research",
         "capabilities": [
@@ -100,7 +100,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "1.21.0 restricts news search, direct article lookup and recent stories on topic pages to Daily Journal reporting written using a classified primary source. Articles based on press reports alone are excluded. The briefing uses this same selection and links the supporting evidence. All public datasets remain available, including Pix refunds, transplant waiting lists and the federal budget."
+        "release_notes": "1.22.0 restricts news search, direct article lookup and recent stories on topic pages to Daily Journal reporting written using a classified primary source. Articles based on press reports alone are excluded. The briefing uses this same selection and links the supporting evidence. All public datasets remain available, including INSS claims, Sisu admission scores, Pix refunds, transplant waiting lists and the federal budget."
       }
     }
   }
