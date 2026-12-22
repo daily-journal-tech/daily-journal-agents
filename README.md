@@ -84,11 +84,11 @@ O agente consulta a base `divida-publica`, indica o mês de referência e cita o
 
 ## Uso direto (sem MCP e sem skill)
 
-A API é pública, sem autenticação. Um `curl` resolve:
+A partir de 14 de janeiro de 2027, a API exige uma chave gratuita, para 500 requisições por dia. Crie a sua em [dailyjournal.news/profile/api](https://dailyjournal.news/profile/api), guarde na variável `DAILY_JOURNAL_API_KEY` e envie no cabeçalho `X-API-Key`. Até lá, as chamadas funcionam sem chave. O servidor MCP não pede chave.
 
 ```bash
-# Últimas notícias
-curl -s 'https://dailyjournal.news/api/public/news?limit=10' | jq '.'
+# Últimas notícias (os outros exemplos levam o mesmo cabeçalho)
+curl -s -H "X-API-Key: $DAILY_JOURNAL_API_KEY" 'https://dailyjournal.news/api/public/news?limit=10' | jq '.'
 
 # Por categoria
 curl -s 'https://dailyjournal.news/api/public/news?category=world&limit=5' | jq '.items[] | {title, url, primary_sources}'
@@ -131,7 +131,8 @@ Política completa: [dailyjournal.news/privacidade](https://dailyjournal.news/pr
 
 O que se aplica especificamente a estas ferramentas:
 
-- **Sem conta, sem chave.** Nem a API pública nem o servidor MCP pedem cadastro ou credencial, então nenhum dado de identificação pessoal é coletado no uso.
+- **MCP sem conta e sem chave.** O servidor MCP não pede cadastro nem credencial, então nenhum dado de identificação pessoal é coletado no uso.
+- **API com chave.** A partir de 14 de janeiro de 2027, a API pública exige uma chave, criada numa conta do Daily Journal com o seu e-mail. Contamos as requisições de cada chave por dia.
 - **O que é registrado.** Requisições passam pelos logs de servidor padrão da nossa infraestrutura (endpoint, timestamp, user-agent, país derivado do IP), usados para operação e diagnóstico, com retenção de 24 horas.
 - **Métricas de uso do servidor MCP.** Cada conexão e cada chamada de ferramenta gera um evento anônimo na nossa ferramenta de análise (PostHog) com o nome e a versão do cliente MCP, o user-agent e a ferramenta chamada. Os parâmetros da chamada (termo de busca, tópico, slug, datas) não são registrados. Não há identificador de pessoa nem perfil de usuário. Usamos isso para contar quantas chamadas recebemos e de quais clientes.
 - **O conteúdo da conversa não chega até nós.** O agente traduz o pedido do usuário em parâmetros de busca; o texto da conversa fica no cliente.

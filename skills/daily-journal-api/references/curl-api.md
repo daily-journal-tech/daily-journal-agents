@@ -3,8 +3,13 @@
 The fallback route, for when the Daily Journal MCP tools are not connected and the
 environment has a shell with network access. Same data as the MCP tools.
 
-Base URL: `https://dailyjournal.news/api/public`. Free, no auth, no key. A `GET` on it
-lists every endpoint, its parameters and the category values. `GET /api/public/openapi.json` is the
+Base URL: `https://dailyjournal.news/api/public`. From January 14, 2027 it requires
+a free API key, for 500 requests a day: a person creates one, signed in, at
+https://dailyjournal.news/profile/api. Read it from `DAILY_JOURNAL_API_KEY` and add
+`-H "X-API-Key: $DAILY_JOURNAL_API_KEY"` to every `curl` below. Without a key, the answer is a 401
+`api_key_required`; tell the user where to create one, or use the MCP server, which takes no key.
+
+A `GET` on the base URL lists every endpoint, its parameters and the category values. `GET /api/public/openapi.json` is the
 same API as an OpenAPI 3.1 document, with the schema of every response.
 
 ## List news
@@ -277,4 +282,5 @@ A `200` with no items means the topic exists and nothing matched the filters.
 - `https://dailyjournal.news/api/public/openapi.json` — the same, as an OpenAPI 3.1 document with every response schema
 - `https://dailyjournal.news/llms.txt` — human-readable API summary
 - `https://dailyjournal.news/sitemap.xml` — full URL index
-- No auth, no keys, no rate limit currently. Be polite — cache and batch when sensible.
+- Over the daily limit the answer is a 429 `daily_limit_exceeded`, with the wait in `Retry-After`.
+  Cache, and batch when sensible.

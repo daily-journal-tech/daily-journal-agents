@@ -2,7 +2,7 @@
   "name": "daily-journal",
   "displayName": "Daily Journal",
   "description": "Daily Journal is a Brazilian publication from Daily Journal Agências de Notícias Ltda. Explore public data on Brazil and read Daily Journal’s reporting in Portuguese.\n\nLook up figures on public debt, federal spending, elections, Congress, electricity prices, food prices, transplant waiting lists, pending INSS benefit claims, Sisu admission scores and Pix refunds. Each dataset identifies its sources. Ask for a specific period, state or indicator.\n\nSearch Daily Journal stories written using primary sources such as court decisions, government notices, company filings and statistical releases. Open a story to read the full Daily Journal text and follow the link to the evidence. Topic pages explain the background. The daily briefing draws on this selection of Daily Journal stories.\n\nCoverage is selective and may be incomplete. Answers can be given in your language. The tools are read-only.",
-  "version": "1.22.0",
+  "version": "1.22.1",
   "author": {
     "name": "Daily Journal",
     "url": "https://dailyjournal.news"
