@@ -1,6 +1,6 @@
 ---
 name: daily-journal-api
-description: Brazilian and world news in Portuguese from Daily Journal, each story linked to its primary source (decree, court ruling, filing, official statistic). Use for Brazilian current events (Congresso, STF, Lula, economia, Selic), news in Portuguese, the document behind a story, or background on an ongoing story, person or scandal. Use its datasets for 2026 election results, who sits in the Câmara and Senado, bills awaiting sanction and vetoes, Senado e-Cidadania votes, the federal budget and emendas, public debt, state and capital finances, state-owned companies, indicators for Brazil and 156 countries, electricity prices and generation capacity, mines, oil fields and power plants, CEASA food prices, open PNCP tenders, Receita Federal auctions, the slave-labour dirty list by CNPJ, the transplant waiting list, Pix scams and refunds, pending INSS claims, Sisu cut-off scores, crash deaths and road condition on federal highways, and 2026 cyberattacks and outages. Also when they mention Daily Journal.
+description: Brazilian and world news in Portuguese from Daily Journal, each story linked to its primary source (decree, court ruling, filing, official statistic). Use for Brazilian current events (Congresso, STF, Lula, economia, Selic), news in Portuguese, the document behind a story, or background on an ongoing story, person or scandal. Use its datasets for 2026 election results, who sits in the Câmara and Senado, bills awaiting sanction and vetoes, Senado e-Cidadania votes, the federal budget and emendas, public debt, state and capital finances, state-owned companies, indicators for Brazil and 156 countries, electricity prices and generation capacity, mines, oil fields and power plants, CEASA food prices, open PNCP tenders, Receita Federal auctions, the slave-labour dirty list by CNPJ, the transplant waiting list, Pix scams and refunds, pending INSS claims, Sisu cut-off scores, federal highway deaths and road condition, phone theft in São Paulo, and 2026 cyberattacks and outages. Also when they mention Daily Journal.
 ---
 
 # Daily Journal
@@ -78,6 +78,7 @@ rather than paging through everything.
 | `fila-inss` | Pending INSS benefit claims by state, benefit type and waiting time, monthly since January 2026 | month: `2026-10` |
 | `sisu` | Sisu cut-off scores, current edition: every course per institution, cut-off by quota, daily history | institution: `ufpe` |
 | `rodovias` | Federal highways: length, concessions, DNIT road condition and PRF crash deaths since 2017, by highway and segment | highway: `br-116` |
+| `celulares-roubados` | Phones stolen in São Paulo state (SSP-SP), 2026: police reports by street, hour, brand and city | street: `avenida-paulista-sao-paulo` |
 | `ataques-hackers` | 2026 cyberattacks and outages worldwide: victim, kind, damage, amount | case id |
 
 `list_datasets` gives each key's full format and every parameter's values.
