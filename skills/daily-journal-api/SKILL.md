@@ -1,6 +1,6 @@
 ---
 name: daily-journal-api
-description: Brazilian and world news in Portuguese from Daily Journal, each story linked to its primary source (decree, court ruling, filing, official statistic). Use for Brazilian current events (Congresso, STF, Lula, economia, Selic), news in Portuguese, the document behind a story, or background on an ongoing story, person or scandal. Use its datasets for 2026 election results, who sits in the Câmara and Senado, bills awaiting sanction and vetoes, Senado e-Cidadania votes, the federal budget and emendas, public debt, state and capital finances, state-owned companies, indicators for Brazil and 156 countries, electricity prices and generation capacity, mines, oil fields and power plants, CEASA food prices, open PNCP tenders, Receita Federal auctions, the slave-labour dirty list by CNPJ, the transplant waiting list, Pix scams and refunds, pending INSS claims, Sisu cut-off scores, federal highway deaths and road condition, phone theft in São Paulo, and 2026 cyberattacks and outages. Also when they mention Daily Journal.
+description: Brazilian and world news in Portuguese from Daily Journal, each story linked to its primary source. Use for Brazilian current events (Congresso, STF, Lula, economia), the document behind a story, or background on a person or scandal. Also for official figures from its datasets: elections, Congress, federal budget, public debt, state finances and companies, civil service pay, government card, information requests, indicators, foreign trade, US measures, sanctions, BNDES loans, bank interest rates, securities offerings, real-estate funds, crypto, unclaimed money, Pix scams, betting brands, food, home and electricity prices, mines, oil, dams, tenders, auctions, jobs and AI, INSS claims, FGTS calamity withdrawal, Sisu scores, transplants, highways, drivers, stolen phones, cinema, cyberattacks, slave-labour list. Also when they mention Daily Journal.
 ---
 
 # Daily Journal
@@ -79,6 +79,25 @@ rather than paging through everything.
 | `sisu` | Sisu cut-off scores, current edition: every course per institution, cut-off by quota, daily history | institution: `ufpe` |
 | `rodovias` | Federal highways: length, concessions, DNIT road condition and PRF crash deaths since 2017, by highway and segment | highway: `br-116` |
 | `celulares-roubados` | Phones stolen in São Paulo state (SSP-SP), 2026: police reports by street, hour, brand and city | street: `avenida-paulista-sao-paulo` |
+| `medidas-eua` | US Federal Register documents that reach Brazil since 2026: tariffs, antidumping, sanctions, deadlines | document number: `2026-24231` |
+| `sancoes-internacionais` | US (OFAC SDN) and EU sanctions lists: totals, organizations on both, US entries and exits by month | month since 2022-10: `2026-07` |
+| `comercio-exterior` | Foreign trade (Comex Stat), US$ FOB: exports and imports by product, country, state, customs office | `pais-china`, `estado-mt`, `exportacao-soja` |
+| `bndes` | BNDES financing contracts since 2002: borrower, amount signed and released, rate, term, state, sector | UF or 8-digit CNPJ root |
+| `juros-por-banco` | Interest rates each bank charges individuals (BC), by credit modality | modality: `cartao-de-credito` |
+| `ofertas-publicas` | Securities offerings registered at the CVM since 2023: amount registered and sold, buyers | kind: `debentures`, `fidc` |
+| `fundos-imobiliarios` | Real-estate funds (CVM): shareholders, equity, declared income, holdings, vacancy | trading code or CNPJ: `MXRF11` |
+| `criptoativos-declarados` | Crypto operations declared to the Receita Federal, monthly by coin, Aug 2019 to Jun 2026 | coin: `USDT`, `BTC` |
+| `dinheiro-esquecido` | Unclaimed money in banks (BC SVR): balance, returned, claimants, monthly | month: `2026-10` |
+| `bets` | Betting brands authorised before the September 2026 ban (Fazenda): company, CNPJ, sanctions | brand, site address or CNPJ: `betano` |
+| `salarios-federais` | Federal civil service pay by post and agency: median, spread, newcomers | `cargo:<id>` or `orgao:<code>` |
+| `cartao-corporativo` | Federal government payment card: monthly bill by agency, secret share, cash, companies | month: `2026-11` |
+| `lei-de-acesso` | Access-to-information requests to federal agencies: answers, denials, days, appeals | agency slug: `policia-federal` |
+| `ia-e-emprego-jovem` | Formal hires (Caged) by age and the occupation's exposure to AI, since 2021 | CBO 2002 code: `411010` |
+| `saque-calamidade` | Cities where the FGTS calamity withdrawal is open (Caixa): last day, disaster, ordinance | UF, or UF and city: `rs/caxias-do-sul` |
+| `preco-dos-imoveis` | Declared apartment sale prices by neighbourhood (ITBI), last 12 months | `belo-horizonte`, `recife` |
+| `barragens` | Mining dams (ANM): alert and emergency level now and by month, risk, damage, place | UF: `MG` |
+| `motoristas-habilitados` | Registered drivers (Senatran) by state, sex, age and licence category | UF: `SP` |
+| `bilheteria` | Cinema tickets (Ancine) by film, weekend and year since 2014, Brazilian share | year: `2026` |
 | `ataques-hackers` | 2026 cyberattacks and outages worldwide: victim, kind, damage, amount | case id |
 
 `list_datasets` gives each key's full format and every parameter's values.

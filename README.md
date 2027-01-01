@@ -33,7 +33,7 @@ hackers de 2026, licitações federais abertas, leilões da
 Receita Federal, indicadores econômicos e sociais de 157 países, preços dos
 alimentos no atacado das CEASAs, a lista suja do trabalho escravo, por CNPJ, o
 Orçamento da União de cada ano no Congresso, com os valores por órgão e as emendas por autor, os votos SIM e NÃO da consulta pública
-do e-Cidadania do Senado, a fila de transplantes do SNT, por órgão, estado, sexo e idade, e os golpes no Pix contestados no MED do Banco Central, mês a mês desde 2022, com quanto voltou para as vítimas, a fila de pedidos do INSS por estado, benefício e tempo de espera, as notas de corte do Sisu, por curso e por cota, com a nota de cada dia das inscrições, as rodovias federais, com as mortes em acidentes e a conservação de cada trecho, e os celulares roubados e furtados em São Paulo, por rua, hora, marca e cidade). As bases voltam cortadas no mesmo orçamento, por `path`,
+do e-Cidadania do Senado, a fila de transplantes do SNT, por órgão, estado, sexo e idade, e os golpes no Pix contestados no MED do Banco Central, mês a mês desde 2022, com quanto voltou para as vítimas, a fila de pedidos do INSS por estado, benefício e tempo de espera, as notas de corte do Sisu, por curso e por cota, com a nota de cada dia das inscrições, as rodovias federais, com as mortes em acidentes e a conservação de cada trecho, os celulares roubados e furtados em São Paulo, por rua, hora, marca e cidade, as medidas dos Estados Unidos que atingem o Brasil, as sanções dos EUA e da União Europeia, o comércio exterior, os financiamentos do BNDES, os juros que cada banco cobra, as ofertas públicas registradas na CVM, os fundos imobiliários, os criptoativos declarados à Receita, o dinheiro esquecido nos bancos, as marcas de bets que eram autorizadas, os salários dos servidores federais, o cartão corporativo, os pedidos pela Lei de Acesso à Informação, as contratações de jovens e a exposição à IA, o saque-calamidade do FGTS, o preço dos apartamentos em Belo Horizonte e no Recife, as barragens de mineração, os motoristas habilitados e a bilheteria dos cinemas). As bases voltam cortadas no mesmo orçamento, por `path`,
 `where`, `fields` e páginas de linhas. As
 páginas de tópico grandes voltam cortadas num orçamento de 25 mil caracteres,
 porque `guerra-do-ira` sozinha tem ~170 mil. O índice completo das seções vem
@@ -153,4 +153,4 @@ MIT. Ver [LICENSE](LICENSE).
 
 ---
 
-Daily Journal · [dailyjournal.news](https://dailyjournal.news) · [@dailyjournal.news](https://www.instagram.com/dailyjournal.news)
+Daily Journal | [dailyjournal.news](https://dailyjournal.news) | [@dailyjournal.news](https://www.instagram.com/dailyjournal.news)
